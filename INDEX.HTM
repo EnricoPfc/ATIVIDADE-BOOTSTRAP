@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-spy="scroll" data-bs-target="#navbarScrollspy" data-bs-offset="100" tabindex="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de Cursos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+  <nav id="navbarScrollspy" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">CursosOnline</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="#carousel">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#adicionar">Adicionar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+ 
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link" href="#carousel">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cursos">Cursos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#adicionar">Adicionar</a></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <section id="carousel" class="mt-5 pt-5">
+    <div class="container">
+      <div id="carouselCursos" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEc9A_S6BPxCDRp5WjMFEfXrpCu1ya2OO-Lw&s" class="d-block w-100" alt="Curso 1"></div>
+          <div class="carousel-item"><img src="https://neilpatel.com/wp-content/uploads/2019/09/codigos-html-para-paginas-web-1-1200x675.webp" class="d-block w-100" alt="Curso 2"></div>
+          <div class="carousel-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj5K08rKxUEHZsgxTHElnQc6bFEmuVzD6FUg&s" class="d-block w-100" alt="Curso 3"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselCursos" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselCursos" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="adicionar" class="container mt-5">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCurso">Adicionar Curso</button>
+  </section>
+
+  
+  <div class="modal fade" id="modalCurso" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content needs-validation" novalidate>
+        <div class="modal-header"><h5 class="modal-title">Novo Curso</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="form-floating mb-3"><input type="text" class="form-control" id="nomeCurso" placeholder="Nome" required><label for="nomeCurso">Nome do Curso</label></div>
+          <div class="input-group mb-3"><span class="input-group-text">R$</span><input type="number" class="form-control" placeholder="Preço" required></div>
+          <select class="form-select mb-3" required>
+            <option value="">Categoria</option>
+            <option value="tech">Tecnologia</option>
+            <option value="design">Design</option>
+          </select>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="ativo"><label class="form-check-label" for="ativo">Curso Ativo</label></div>
+          <label for="nivel">Nível</label><input type="range" class="form-range" min="1" max="5" id="nivel">
+        </div>
+        <div class="modal-footer"><button type="submit" class="btn btn-success">Salvar</button></div>
+      </form>
+    </div>
+  </div>
+
+ 
+  <section id="cursos" class="container mt-5">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Curso de HTML</h5>
+            <button class="btn btn-info" data-bs-toggle="collapse" data-bs-target="#detalhes1" data-bs-toggle="popover" title="Clique para ver mais">Detalhes</button>
+            <div class="collapse mt-2" id="detalhes1"><p>Curso completo de HTML5 para iniciantes.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
